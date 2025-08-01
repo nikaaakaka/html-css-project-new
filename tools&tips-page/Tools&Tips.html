@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>James Consulting - Achieving Growth</title>
+    <link rel="stylesheet" href="./Tools&Tips.css" />
+    <link
+      href="https://db.onlinewebfonts.com/c/116af611cbcd9e4bada60b4e700430c1?family=Avenir+Light"
+      rel="stylesheet"
+    />
+    <link
+      href="https://db.onlinewebfonts.com/c/6dd2f2510b4a00a5461b2455928209c2?family=Brandon+Grot+W01+Light"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="nav-wrapper">
+          <div class="logo">
+            <a href="../index.html">JAMES CONSULTING</a>
+          </div>
+
+          <nav class="nav-desktop">
+            <a href="../about-page/about.html">About</a>
+            <a href="../index.html#ourservices-container">Services</a>
+            <a href="../projects-page/projects.html">Projects</a>
+            <a href="../plans&pricing-page/plans&pricing.html"
+              >Plans & Pricing</a
+            >
+
+            <a href="../tools&tips-page/Tools&Tips.html">Tools & Tips</a>
+            <a href="../index.html#contacts">Contact</a>
+            <button class="login-btn">
+              <span class="user-icon">
+                <svg
+                  data-bbox="0 0 50 50"
+                  data-type="shape"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="50"
+                  height="50"
+                  viewBox="0 0 50 50"
+                >
+                  <g>
+                    <path
+                      d="M25 48.077c-5.924 0-11.31-2.252-15.396-5.921 2.254-5.362 7.492-8.267 15.373-8.267 7.889 0 13.139 3.044 15.408 8.418-4.084 3.659-9.471 5.77-15.385 5.77m.278-35.3c4.927 0 8.611 3.812 8.611 8.878 0 5.21-3.875 9.456-8.611 9.456s-8.611-4.246-8.611-9.456c0-5.066 3.684-8.878 8.611-8.878M25 0C11.193 0 0 11.193 0 25c0 .915.056 1.816.152 2.705.032.295.091.581.133.873.085.589.173 1.176.298 1.751.073.338.169.665.256.997.135.515.273 1.027.439 1.529.114.342.243.675.37 1.01.18.476.369.945.577 1.406.149.331.308.657.472.98.225.446.463.883.714 1.313.182.312.365.619.56.922.272.423.56.832.856 1.237.207.284.41.568.629.841.325.408.671.796 1.02 1.182.22.244.432.494.662.728.405.415.833.801 1.265 1.186.173.154.329.325.507.475l.004-.011A24.886 24.886 0 0 0 25 50a24.881 24.881 0 0 0 16.069-5.861.126.126 0 0 1 .003.01c.172-.144.324-.309.49-.458.442-.392.88-.787 1.293-1.209.228-.232.437-.479.655-.72.352-.389.701-.78 1.028-1.191.218-.272.421-.556.627-.838.297-.405.587-.816.859-1.24a26.104 26.104 0 0 0 1.748-3.216c.208-.461.398-.93.579-1.406.127-.336.256-.669.369-1.012.167-.502.305-1.014.44-1.53.087-.332.183-.659.256-.996.126-.576.214-1.164.299-1.754.042-.292.101-.577.133-.872.095-.89.152-1.791.152-2.707C50 11.193 38.807 0 25 0"
+                    ></path>
+                  </g>
+                </svg>
+              </span>
+              <span>Log In</span>
+            </button>
+          </nav>
+
+          <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <span class="hamburger"></span>
+            <span class="hamburger"></span>
+            <span class="hamburger"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="nav-mobile" id="mobileNav">
+        <nav>
+          <a href="../about-page/about.html">About</a>
+          <a href="../index.html#ourservices-container">Services</a>
+          <a href="../projects-page/projects.html">Projects</a>
+          <a href="../plans&pricing-page/plans&pricing.html">Plans & Pricing</a>
+
+          <a href="../tools&tips-page/Tools&Tips.html">Tools & Tips</a>
+          <a href="../index.html#contacts">Contact</a>
+          <button class="login-btn">
+            <span class="user-icon">
+              <svg
+                data-bbox="0 0 50 50"
+                data-type="shape"
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 50 50"
+              >
+                <g>
+                  <path
+                    d="M25 48.077c-5.924 0-11.31-2.252-15.396-5.921 2.254-5.362 7.492-8.267 15.373-8.267 7.889 0 13.139 3.044 15.408 8.418-4.084 3.659-9.471 5.77-15.385 5.77m.278-35.3c4.927 0 8.611 3.812 8.611 8.878 0 5.21-3.875 9.456-8.611 9.456s-8.611-4.246-8.611-9.456c0-5.066 3.684-8.878 8.611-8.878M25 0C11.193 0 0 11.193 0 25c0 .915.056 1.816.152 2.705.032.295.091.581.133.873.085.589.173 1.176.298 1.751.073.338.169.665.256.997.135.515.273 1.027.439 1.529.114.342.243.675.37 1.01.18.476.369.945.577 1.406.149.331.308.657.472.98.225.446.463.883.714 1.313.182.312.365.619.56.922.272.423.56.832.856 1.237.207.284.41.568.629.841.325.408.671.796 1.02 1.182.22.244.432.494.662.728.405.415.833.801 1.265 1.186.173.154.329.325.507.475l.004-.011A24.886 24.886 0 0 0 25 50a24.881 24.881 0 0 0 16.069-5.861.126.126 0 0 1 .003.01c.172-.144.324-.309.49-.458.442-.392.88-.787 1.293-1.209.228-.232.437-.479.655-.72.352-.389.701-.78 1.028-1.191.218-.272.421-.556.627-.838.297-.405.587-.816.859-1.24a26.104 26.104 0 0 0 1.748-3.216c.208-.461.398-.93.579-1.406.127-.336.256-.669.369-1.012.167-.502.305-1.014.44-1.53.087-.332.183-.659.256-.996.126-.576.214-1.164.299-1.754.042-.292.101-.577.133-.872.095-.89.152-1.791.152-2.707C50 11.193 38.807 0 25 0"
+                  ></path>
+                </g>
+              </svg>
+            </span>
+            <span>Log In</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <section class="tools-tips-container">
+      <h1>TOOLS & TIPS</h1>
+      <p class="description">
+        Use this area to upload files you wish to share with your users. You can
+        manage who has access to your files and what they can do, such as view &
+        download, upload items and more.
+      </p>
+
+      <div class="files-section">
+        <div class="files-header">
+          <label>Files & Folders</label>
+          <input type="text" placeholder="Search 'Files & Folders'..." />
+        </div>
+
+        <div class="table-header">
+          <span><input type="checkbox" /> Item name ↑</span>
+          <span>Last updated</span>
+          <span>Views</span>
+          <span>Favorites</span>
+          <span>Contributors ⬍</span>
+        </div>
+
+        <div class="file-row">
+          <span
+            ><input type="checkbox" /> 📁 Marketing Tools<br /><small
+              >0 items</small
+            ></span
+          >
+          <span>Jan 5, 2022</span>
+          <span>6</span>
+          <span>☆ 0</span>
+          <span
+            ><i class="bi bi-person-circle">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                class="bi bi-person-circle"
+                viewBox="0 0 16 16"
+              >
+                <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+                <path
+                  fill-rule="evenodd"
+                  d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"
+                />
+              </svg>
+            </i>
+            Member</span
+          >
+        </div>
+
+        <div class="file-row">
+          <span
+            ><input type="checkbox" /> 📁 Time management tools<br /><small
+              >0 items</small
+            ></span
+          >
+          <span>Jan 5, 2022</span>
+          <span>1</span>
+          <span>☆ 0</span>
+          <span
+            ><i class="bi bi-person-circle">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                class="bi bi-person-circle"
+                viewBox="0 0 16 16"
+              >
+                <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+                <path
+                  fill-rule="evenodd"
+                  d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"
+                />
+              </svg>
+            </i>
+            Member</span
+          >
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="pricing">
+      <section class="contact-section">
+        <h2>GET A FREE CONSULTATION</h2>
+        <div class="contact-container">
+          <form class="contact-form">
+            <div class="row">
+              <div class="input-group">
+                <label for="first-name">First name *</label>
+                <input type="text" id="first-name" required />
+              </div>
+              <div class="input-group">
+                <label for="last-name">Last name *</label>
+                <input type="text" id="last-name" required />
+              </div>
+            </div>
+            <div class="row">
+              <div class="input-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" required />
+              </div>
+              <div class="input-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" />
+              </div>
+            </div>
+            <div class="row">
+              <div class="input-group full-width">
+                <label for="message">Message *</label>
+                <textarea id="message" rows="5" required></textarea>
+              </div>
+            </div>
+          </form>
+          <div class="container2">
+            <div class="appointment-scheduler">
+              <h1 class="title">Schedule an appointment</h1>
+
+              <div class="calendar-header">
+                <button class="nav-arrow" id="prev-month">&#8592;</button>
+                <span class="month-year">Jul - Aug 2025</span>
+                <button class="nav-arrow" id="next-month">&#8594;</button>
+              </div>
+
+              <div class="calendar-week">
+                <div class="day-header">Sun</div>
+                <div class="day-header">Mon</div>
+                <div class="day-header">Tue</div>
+                <div class="day-header">Wed</div>
+                <div class="day-header">Thu</div>
+                <div class="day-header">Fri</div>
+                <div class="day-header">Sat</div>
+              </div>
+
+              <div class="calendar-dates">
+                <div class="date">27</div>
+                <div class="date">28</div>
+                <div class="date">29</div>
+                <div class="date">30</div>
+                <div class="date selected">31</div>
+                <div class="date">1</div>
+                <div class="date">2</div>
+              </div>
+
+              <div class="appointment-details">
+                <div class="timezone">
+                  Time zone: Georgia Standard Time (GMT+4)
+                </div>
+                <div class="appointment-type">Phone call</div>
+                <div class="selected-date">Thursday, Jul 31</div>
+
+                <div class="time-slots">
+                  <button class="time-slot">9:00 PM - 9:30 PM</button>
+                  <button class="time-slot">9:30 PM - 10:00 PM</button>
+                  <button class="time-slot">10:00 PM - 10:30 PM</button>
+                  <button class="time-slot">10:30 PM - 11:00 PM</button>
+                </div>
+
+                <a href="#" class="show-more">Show more slots</a>
+              </div>
+
+              <button class="submit-btn">Submit</button>
+            </div>
+          </div>
+
+          <div class="map-container">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5127.794608954555!2d8.046488024806312!3d50.01328002570507!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47bdeba479fb45b5%3A0xbb6e9a33ddeb00e6!2sJames%20Consulting!5e0!3m2!1sen!2sge!4v1752848135096!5m2!1sen!2sge"
+              width="100%"
+              height="250"
+              allowfullscreen=""
+              loading="lazy"
+            >
+            </iframe>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer" id="contacts">
+      <div class="footer-container">
+        <div class="footer-section">
+          <h4>JAMES CONSULTING</h4>
+          <p>500 Terry Francois Street,<br />San Francisco, CA 94158</p>
+          <p>Mail: info@mysite.com</p>
+          <p>Tel: 123-456-7890</p>
+        </div>
+
+        <div class="footer-section">
+          <h4>MENU</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#pricing">Plans & Pricing</a></li>
+            <li><a href="#tools" id="tools">Tools & Tips</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>SOCIALS</h4>
+          <div class="social-icons">
+            <a href="#"
+              ><i class="bi bi-facebook">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="22"
+                  height="22"
+                  fill="currentColor"
+                  class="bi bi-facebook"
+                  viewBox="0 0 16 16"
+                >
+                  <path
+                    d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"
+                  />
+                </svg> </i
+            ></a>
+            <a href="#"
+              ><i class="bi bi-twitter">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="22"
+                  height="22"
+                  fill="currentColor"
+                  class="bi bi-twitter"
+                  viewBox="0 0 16 16"
+                >
+                  <path
+                    d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334q.002-.211-.006-.422A6.7 6.7 0 0 0 16 3.542a6.7 6.7 0 0 1-1.889.518 3.3 3.3 0 0 0 1.447-1.817 6.5 6.5 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.32 9.32 0 0 1-6.767-3.429 3.29 3.29 0 0 0 1.018 4.382A3.3 3.3 0 0 1 .64 6.575v.045a3.29 3.29 0 0 0 2.632 3.218 3.2 3.2 0 0 1-.865.115 3 3 0 0 1-.614-.057 3.28 3.28 0 0 0 3.067 2.277A6.6 6.6 0 0 1 .78 13.58a6 6 0 0 1-.78-.045A9.34 9.34 0 0 0 5.026 15"
+                  />
+                </svg> </i
+            ></a>
+          </div>
+          <p>
+            &copy; 2025 by JAMES CONSULTING.<br />Powered and secured by Wix
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="chat-icon">
+      <button
+        data-hook="minimized-chat"
+        class="chat-button"
+        id="minimized-chat"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="35"
+          height="35"
+          viewBox="0 0 32 32"
+        >
+          <path
+            d="M16 2C8.28 2 2 7.8 2 14.93a12.144 12.144 0 001.696 6.15l-1.668 7.51A1.16 1.16 0 003.63 29.9l6.914-3.072A14.835 14.835 0 0016 27.861c7.72 0 14-5.8 14-12.93S23.72 2 16 2zm4.508 16.32h-9.016a1.16 1.16 0 010-2.32h9.016a1.16 1.16 0 010 2.32zm0-4.638h-9.016a1.16 1.16 0 010-2.318h9.016a1.16 1.16 0 110 2.318z"
+            fill-rule="nonzero"
+          ></path>
+        </svg>
+      </button>
+    </div>
+
+    <script>
+      function toggleMobileMenu() {
+        const mobileNav = document.getElementById("mobileNav");
+        const menuBtn = document.querySelector(".mobile-menu-btn");
+
+        mobileNav.classList.toggle("active");
+        menuBtn.classList.toggle("active");
+      }
+
+      document.querySelectorAll(".nav-mobile a").forEach((link) => {
+        link.addEventListener("click", () => {
+          const mobileNav = document.getElementById("mobileNav");
+          const menuBtn = document.querySelector(".mobile-menu-btn");
+
+          mobileNav.classList.remove("active");
+          menuBtn.classList.remove("active");
+        });
+      });
+
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      function toggleMobileMenu() {
+        const mobileNav = document.getElementById("mobileNav");
+        const btn = document.querySelector(".mobile-menu-btn");
+
+        mobileNav.classList.toggle("active");
+        btn.classList.toggle("active");
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1142 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  line-height: 1.6;
+  color: #333;
+  background-color: white;
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  z-index: 1000;
+  background: rgb(10, 61, 102);
+
+  padding: 15px;
+}
+.nav-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  flex: 1;
+}
+
+.logo a {
+  display: flex;
+  color: white;
+  font-size: clamp(1.2rem, 3vw, 1.25rem);
+  font-family: "Brandon Grot W01 Light";
+  font-weight: 400;
+  letter-spacing: 0.08rem;
+  text-decoration: none;
+}
+
+.nav-desktop {
+  display: flex;
+  font-family: "Avenir Light";
+  gap: 30px;
+  align-items: center;
+}
+
+.nav-desktop a {
+  color: white;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.nav-desktop a:hover {
+  color: #93c5fd;
+}
+
+.login-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  font-size: 0.95rem;
+  min-height: 44px;
+}
+
+.login-btn:hover {
+  color: #93c5fd;
+}
+
+.user-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: white;
+}
+
+.user-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: white;
+}
+
+.mobile-menu-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+  align-items: center;
+}
+
+.hamburger {
+  width: 24px;
+  height: 2px;
+  background-color: white;
+  transition: all 0.3s ease;
+}
+
+.mobile-menu-btn.active .hamburger:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.mobile-menu-btn.active .hamburger:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu-btn.active .hamburger:nth-child(3) {
+  transform: rotate(-45deg) translate(3.5px, -3.5px);
+}
+
+.nav-mobile {
+  top: 100%;
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: white;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.nav-mobile.active {
+  transform: scaleY(1);
+  opacity: 1;
+  visibility: visible;
+}
+
+.nav-mobile nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.nav-mobile a {
+  color: #374151;
+  text-decoration: none;
+  font-family: "Avenir Light";
+  transition: color 0.2s ease;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.nav-mobile a:hover {
+  color: #2563eb;
+}
+
+.nav-mobile .login-btn {
+  color: #374151;
+  justify-content: flex-start;
+  padding: 0.5rem 0;
+}
+
+.nav-mobile .login-btn:hover {
+  color: #2563eb;
+}
+
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  max-height: 800px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.hero-background {
+  position: absolute;
+  inset: 0;
+  background-image: url(https://static.wixstatic.com/media/82fcd3_47a465bb9c6f4b52a0cc83f281806af8~mv2.jpg/v1/fill/w_2000,h_731,al_c,q_85,enc_avif,quality_auto/82fcd3_47a465bb9c6f4b52a0cc83f281806af8~mv2.jpg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+
+  text-align: center;
+  color: white;
+  background-color: white;
+  padding: clamp(1rem, 4vw, 3rem);
+  margin: 0 auto 0;
+  max-width: min(90vw, 900px);
+  width: 100%;
+}
+
+.hero-text {
+  margin-bottom: 2.5rem;
+}
+
+.hero-subtitle {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  font-weight: bold;
+  margin-bottom: 1rem;
+  font-family: "Brandon Grot W01 Light";
+  letter-spacing: 0.05em;
+  color: #072136;
+}
+
+.hero-title {
+  font-family: "Brandon Grot W01 Light";
+  font-size: clamp(2rem, 6vw, 3.75rem);
+  font-weight: bold;
+  letter-spacing: 0.08rem;
+  line-height: 1.1;
+  color: #072136;
+}
+
+.cta-button {
+  display: inline-block;
+  padding: 1.2rem 3rem;
+  border: 1px solid #072136;
+  background: white;
+  color: #072136;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-family: "Avenir Light";
+  min-height: 44px;
+}
+
+.cta-button:hover {
+  background-color: #0c3b5f;
+  color: white;
+}
+
+.services-container {
+  display: flex;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 6rem) 1rem;
+  background-color: white;
+}
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: clamp(2rem, 5vw, 4rem);
+  width: 100%;
+  max-width: 1300px;
+}
+
+.card {
+  padding: 2rem;
+  text-align: center;
+}
+
+.card h2 {
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  font-family: "Brandon Grot W01 Light";
+  font-weight: bold;
+  color: #1c1c1c;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.05rem;
+}
+
+.card p {
+  max-width: 100%;
+  font-size: 1rem;
+  font-family: "Avenir Light";
+  font-weight: 200;
+  line-height: 1.8;
+  letter-spacing: 0.03rem;
+  color: #444;
+  margin-bottom: 2rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 1.1rem 2.5rem;
+  border: 1px solid #072136;
+  background: white;
+  color: #072136;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  font-family: "Avenir Light";
+  min-height: 40px;
+  width: 181px;
+}
+
+.btn:hover {
+  background-color: #0c3b5f;
+  color: white;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+.about-section {
+  position: relative;
+  height: 750px;
+  width: 100%;
+  padding: 48px 0;
+  z-index: 0;
+}
+
+.about-section::before {
+  content: "";
+  position: absolute;
+  background-image: url(https://static.wixstatic.com/media/82fcd3_96376843bac9407bb5b50891b78b6210~mv2.jpg/v1/fill/w_1864,h_956,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/82fcd3_96376843bac9407bb5b50891b78b6210~mv2.jpg);
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  opacity: 0.8;
+  z-index: -5;
+}
+
+.about-section::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(203, 219, 230, 0.9);
+  z-index: -3;
+}
+
+.about {
+  height: auto;
+  max-width: 35%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 30px;
+  gap: 30px;
+  z-index: 10;
+}
+
+.about h2 {
+  font-family: "Brandon Grot W01 Light";
+  font-size: 38px;
+  font-weight: bold;
+  letter-spacing: 0.09rem;
+  color: rgb(7, 33, 54);
+}
+
+.about p {
+  font-family: "Avenir Light";
+  font-weight: 100;
+  font-size: 16px;
+  line-height: 26px;
+}
+
+.about a {
+  font-family: "Avenir Light";
+  font-weight: bolder;
+  font-size: 16px;
+  color: rgb(12, 60, 96);
+  text-decoration: none;
+  border: 1px solid rgb(12, 60, 96);
+  padding: 16px 48px;
+  margin-top: 30px;
+  transition: color 0.4s ease, background-color 0.4s ease;
+}
+
+.about a:hover {
+  color: white;
+  background-color: rgb(12, 60, 96);
+}
+
+.services-section {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.services-section h2 {
+  font-family: "Brandon Grot W01 Light";
+  font-weight: bold;
+  font-size: 38px;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.services-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 120px;
+  margin-bottom: -40px;
+  margin-top: -30px;
+}
+
+.service-card {
+  width: 100%;
+  max-width: 300px;
+  flex: 1 1 250px;
+
+  background-color: white;
+}
+
+.service-card img {
+  width: 100%;
+  height: 320px;
+  width: 320px;
+  object-fit: cover;
+}
+
+.service-card h3 {
+  font-family: "Avenir Light";
+  padding: 16px 12px 8px;
+  font-size: 18px;
+}
+
+.service-card p {
+  display: flex;
+  color: #666;
+  font-size: 16px;
+  font-weight: 300;
+  margin-bottom: 16px;
+}
+
+.consultation-btn {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  border: 1px solid #072136;
+  background: white;
+  color: #072136;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-family: "Avenir Light";
+}
+
+.consultation-btn:hover {
+  background-color: #0c3b5f;
+  color: white;
+}
+.clients-section {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(3rem, 8vw, 8rem) 1rem;
+  background-color: white;
+  text-align: center;
+}
+
+.clients-section h2 {
+  color: #0b1a2e;
+  font-size: clamp(2rem, 5vw, 2.25rem);
+  font-family: "Brandon Grot W01 Light";
+  font-weight: bold;
+  letter-spacing: 0.05rem;
+  margin-bottom: 3rem;
+}
+
+.clients-logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 150px;
+}
+
+.client-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0.6;
+  height: 80px;
+  width: 80px;
+  margin: 60px;
+}
+
+.client-logo svg {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.testimonials {
+  padding: clamp(4rem, 8vw, 6rem) 1rem;
+  background: #f5f5f5;
+  color: #002b45;
+  text-align: center;
+}
+
+.testimonials h2 {
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  margin-bottom: 3rem;
+  font-family: "Brandon Grot W01 Light";
+  font-weight: bold;
+}
+
+.slider-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 1000px;
+  margin: 0 auto;
+  gap: 1rem;
+}
+
+.slider {
+  flex: 1;
+  max-width: 600px;
+}
+
+.slide {
+  background: #f5f5f5;
+  padding: 2rem;
+}
+
+.slide p {
+  font-family: "Avenir Light";
+  font-style: italic;
+  margin-bottom: 1.5rem;
+  font-size: clamp(1rem, 2.5vw, 1.1rem);
+  line-height: 1.6;
+}
+
+.slide h4 {
+  font-family: "Avenir Light";
+
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.slide span {
+  font-family: "Avenir Light";
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.arrow {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #000;
+  cursor: pointer;
+  padding: 1rem;
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s ease;
+}
+
+.arrow:hover {
+  opacity: 0.7;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+  gap: 0.5rem;
+}
+
+.dot {
+  height: 12px;
+  width: 12px;
+  background-color: #bbb;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.dot.active {
+  background-color: #333;
+}
+
+.contact-section {
+  background-color: #0c3c60;
+  color: white;
+  padding: clamp(3rem, 8vw, 6rem) 1rem;
+}
+
+.contact-section h2 {
+  font-family: "Brandon Grot W01 Light";
+  font-size: clamp(2.5rem, 5vw, 2rem);
+  margin-bottom: 3rem;
+  letter-spacing: 0.1rem;
+  text-align: center;
+  font-weight: bold;
+}
+
+.input-group label {
+  font-family: "Avenir Light";
+}
+.contact-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.contact-form {
+  width: 100%;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  font-weight: bold;
+  font-size: larger;
+}
+
+.input-group label {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.input-group input,
+.input-group textarea {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid white;
+  padding: 0.75rem 0;
+  color: white;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+  outline: none;
+  border-color: #93c5fd;
+}
+
+.submit-button {
+  margin-top: 1rem;
+}
+
+.submit-button button {
+  background-color: white;
+  color: #0a4b71;
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.submit-button button:hover {
+  background-color: #e5e7eb;
+}
+.container2 {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.appointment-scheduler {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1000px;
+  padding: 20px;
+}
+
+.title {
+  text-align: center;
+  font-family: "Avenir Light";
+  font-size: 20px;
+  font-weight: 400;
+  margin-bottom: 40px;
+  color: white;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.nav-arrow {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 10px;
+  margin: 0 320px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.nav-arrow:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.month-year {
+  font-size: 18px;
+  font-weight: 500;
+  min-width: 150px;
+  font-family: "Avenir Light";
+  text-align: center;
+}
+
+.calendar-week,
+.calendar-dates {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin-bottom: 15px;
+  font-family: "Avenir Light";
+}
+
+.day-header,
+.date {
+  text-align: center;
+  font-family: "Avenir Light";
+  font-size: 16px;
+  padding: 10px 0;
+}
+
+.date {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  color: white;
+}
+
+.date.selected {
+  background-color: white;
+  color: #2c4f5c;
+  font-weight: 600;
+}
+
+.date:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.appointment-details {
+  margin-bottom: 40px;
+}
+
+.timezone,
+.appointment-type {
+  font-family: "Avenir Light";
+  font-size: 18px;
+  margin-bottom: 5px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.selected-date {
+  font-family: "Avenir Light";
+  font-size: 16px;
+  font-weight: 500;
+  margin: 20px 0;
+}
+
+.time-slots {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.time-slot {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 15px 20px;
+  border-radius: 4px;
+  font-size: 16px;
+  font-family: "Avenir Light";
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.time-slot:hover {
+  border-color: rgba(255, 255, 255, 0.6);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.time-slot:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.show-more {
+  color: white;
+  text-decoration: underline;
+  font-size: 16px;
+  font-family: "Avenir Light";
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.submit-btn {
+  width: 100%;
+  max-width: 374px;
+  margin: 0 auto;
+  background-color: white;
+  color: #2c4f5c;
+  font-family: "Avenir Light";
+  border: none;
+  padding: 15px 30px;
+  font-size: 16px;
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background-color: #f0f0f0;
+  transform: translateY(-1px);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+.map-container {
+  width: 100%;
+  height: 300px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 2rem;
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.footer {
+  background-color: #072136;
+  color: white;
+  padding: clamp(2rem, 5vw, 3rem) 1rem;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-section h4 {
+  font-family: "Avenir Light";
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.footer-section p {
+  font-family: "Avenir Light";
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.footer-section ul {
+  font-family: "Avenir Light";
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-section ul li a {
+  text-decoration: none;
+  color: white;
+  transition: color 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.footer-section ul li a:hover {
+  color: #93c5fd;
+}
+
+.social-icons {
+  margin-bottom: 1rem;
+}
+
+.social-icons a {
+  margin-right: 1rem;
+  font-size: 1.2rem;
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #93c5fd;
+}
+
+.chat-icon {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 1000;
+}
+
+.chat-button {
+  width: 60px;
+  height: 60px;
+  background-color: rgb(12, 60, 96);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.chat-button svg {
+  fill: white;
+}
+
+@media (min-width: 981px) {
+  .hamburger {
+    display: none;
+  }
+}
+@media (max-width: 980px) {
+  .nav-desktop {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .about {
+    max-width: 60%;
+    padding: 25px;
+  }
+
+  .about h2 {
+    font-size: 32px;
+  }
+
+  .about p,
+  .about a {
+    font-size: 15px;
+  }
+}
+
+/* Mobile view (≤ 768px) */
+@media (max-width: 768px) {
+  .about-section {
+    height: auto;
+    padding: 80px 20px;
+  }
+
+  .about {
+    position: static;
+    transform: none;
+    max-width: 100%;
+  }
+
+  .about h2 {
+    font-size: 28px;
+  }
+
+  .about p {
+    font-size: 14px;
+    line-height: 24px;
+  }
+
+  .about a {
+    font-size: 14px;
+    padding: 12px 32px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .services-container {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .services-section h2 {
+    font-size: 32px;
+  }
+
+  .service-card img {
+    height: 220px;
+  }
+
+  .service-card h3 {
+    font-size: 17px;
+  }
+
+  .service-card p {
+    font-size: 15px;
+  }
+
+  .consultation-btn {
+    font-size: 0.9rem;
+    padding: 0.9rem 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .services-section h2 {
+    font-size: 28px;
+  }
+
+  .service-card {
+    max-width: 100%;
+  }
+
+  .service-card img {
+    height: 200px;
+  }
+
+  .consultation-btn {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 992px) {
+  .time-slots {
+    grid-template-columns: 1fr;
+  }
+
+  .date {
+    font-size: 16px;
+  }
+
+  .time-slot {
+    font-size: 15px;
+  }
+
+  .submit-btn {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .calendar-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .month-year {
+    font-size: 16px;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+
+  .date {
+    padding: 10px 0;
+  }
+
+  .submit-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .calendar-week,
+  .calendar-dates {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .time-slots {
+    grid-template-columns: 1fr;
+  }
+
+  .date,
+  .day-header {
+    font-size: 14px;
+    padding: 8px 0;
+  }
+
+  .title {
+    font-size: 16px;
+  }
+
+  .month-year {
+    font-size: 15px;
+  }
+}
